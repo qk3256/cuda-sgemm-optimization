@@ -1,0 +1,6 @@
+ptxas warning : Registers are spilled to local memory in function '_ZN10outer_none19outerBkUnrollKernelILi128ELi64ELi8ELi8ELi8ELb1ELi1ELi4EEEviiiPKfS2_Pf', 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN10outer_none19outerBkUnrollKernelILi128ELi64ELi8ELi8ELi8ELb1ELi1ELi4EEEviiiPKfS2_Pf' for 'sm_80'
+ptxas info    : Function properties for _ZN10outer_none19outerBkUnrollKernelILi128ELi64ELi8ELi8ELi8ELb1ELi1ELi4EEEviiiPKfS2_Pf
+    8 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 128 registers, 8 bytes cumulative stack size, 12288 bytes smem, 392 bytes cmem[0]

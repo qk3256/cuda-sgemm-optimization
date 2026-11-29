@@ -1,0 +1,4 @@
+variant=none,M=4096,N=4096,K=4096,rounds=120,median_ms=3.78982,mean_ms=3.78462,p95_ms=3.80621,tflops=36.2653,max_abs=0.00038147,norm_l2=1.17283e-06
+variant=unroll1,M=4096,N=4096,K=4096,rounds=120,median_ms=3.78982,mean_ms=3.78623,p95_ms=3.80723,tflops=36.2653,max_abs=0.00038147,norm_l2=1.17283e-06
+variant=unroll2,M=4096,N=4096,K=4096,rounds=120,median_ms=3.5543,mean_ms=3.54854,p95_ms=3.55942,tflops=38.6683,max_abs=0.00038147,norm_l2=1.17283e-06
+variant=unroll4,M=4096,N=4096,K=4096,rounds=120,median_ms=3.61267,mean_ms=3.60665,p95_ms=3.6167,tflops=38.0436,max_abs=0.00038147,norm_l2=1.17283e-06

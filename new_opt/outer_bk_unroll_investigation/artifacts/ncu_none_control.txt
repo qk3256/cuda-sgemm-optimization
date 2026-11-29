@@ -1,0 +1,9 @@
+==PROF== Finding attachable processes on host 127.0.0.1.
+==PROF== Attaching to process '/home/why/workspace/lab/cuda-sgemm/SGEMM_NEW_OPT_20261001/new_opt/outer_bk_unroll_investigation/artifacts/outer_bk_bench' (989663) on local socket.
+==PROF== Found all expected MPS clients.
+==PROF== Connected to process 989663 (/home/why/workspace/lab/cuda-sgemm/SGEMM_NEW_OPT_20261001/new_opt/outer_bk_unroll_investigation/artifacts/outer_bk_bench)
+==ERROR== Failed to prepare kernel for profiling
+
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+==PROF== Trying to shutdown target application
+==ERROR== An error occurred while trying to profile.

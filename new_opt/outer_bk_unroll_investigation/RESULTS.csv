@@ -1,0 +1,5 @@
+variant,registers_per_thread,stack_frame_bytes,spill_store_bytes,spill_load_bytes,ldl_static,stl_static,sass_static_instructions,ffma_static,lds_static,sts_static,ldg_static,lea_static,iadd3_static,imad_static,ulop3_static,bra_static,call_static,bar_static,ptx_lines,median_ms_a100,mean_ms_a100,p95_ms_a100,tflops_a100,max_abs,norm_l2
+none,128,8,8,8,2,2,1384,1024,64,18,6,26,20,11,2,4,1,2,1742,8.12954,8.13011,8.13568,16.9061,0,0
+unroll1,128,8,8,8,2,2,1384,1024,64,18,6,26,20,11,2,4,1,2,1742,8.13056,8.13029,8.13568,16.9040,0,0
+unroll2,128,0,0,0,0,0,2520,2048,128,36,12,18,26,14,0,5,1,4,3092,7.97696,7.97747,7.98003,17.2295,0,0
+unroll4,128,0,0,0,0,0,3672,3072,192,54,18,26,30,16,3,6,2,6,4359,7.89914,7.89934,7.90835,17.3992,0,0

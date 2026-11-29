@@ -112,3 +112,24 @@ After Experiment 1 established the bottleneck mechanics, development switched fr
 - Short 50-iteration samples appeared to exceed cuBLAS at 3072 and 6144. Longer 200-iteration sandwich repeats were clock-state sensitive and did not show a consistent win.
 - Conclusion: do not claim a general cuBLAS victory. The defensible headline is **99.4% of strict FP32 cuBLAS at 4096 cubed**.
 
+## Compiler investigation — Outer BK loop unroll and stack frame
+
+- Question: why does `#pragma unroll 2` on the outer BK loop remove the compiler stack frame?
+- Controlled setup: SM80, CTA `128x64x8`, thread `8x8`, K-aware A swizzle, CTA group 1, two shared stages, 128 threads, `__launch_bounds__(128,4)`, CUDA 12.4.131. Only the outer-loop pragma differed: none, unroll 1, 2, or 4.
+- Static result:
+  - none and unroll 1 produced identical SASS after symbol-name normalization: 128 registers/thread, 8-byte stack, 8-byte spill stores, 8-byte spill loads, two `STL` and two `LDL` instructions.
+  - unroll 2 and 4 retained 128 registers/thread but produced zero stack, zero spills, and no `STL`/`LDL`.
+- Exact spill: two 32-bit byte offsets for the K-aware permuted A shared-memory rows (`a_row0` and `a_row1`). They were stored before the long `compute_tile` FFMA region and loaded again for the eight A shared stores at source lines 141–148.
+- Local-object check: all four PTX files contain no `.local`, `ld.local`, or `st.local`. The stack therefore came from ptxas physical-register spilling, not from `sum[]`, `reg_a[]`, or `reg_b[]` remaining as local arrays.
+- Causal evidence: double buffering has period two. With unroll 2, the main pair becomes fixed stage-1 then stage-0 bodies. SASS uses fixed A/B offsets (`+0x1000/+0x2800`, then `+0/+0x2000`) and removes the main-pair stage-toggle `ULOP3` instructions. Address formation is rescheduled near each store and the two long-lived offsets no longer spill under the 128-register cap.
+- Qualification: stage constantization and the changed live ranges are visible; ptxas's internal spill-cost heuristic is not public. The defensible causal statement is that two-way unfolding changes live-range interference through period-two stage specialization, after which ptxas no longer spills those two addresses.
+- A100 4096-cubed, 160 interleaved rounds, all variants bit-for-bit equal to strict FP32 cuBLAS:
+  - none: 8.12954 ms, 16.9061 TFLOP/s
+  - unroll 1: 8.13056 ms, 16.9040 TFLOP/s
+  - unroll 2: 7.97696 ms, 17.2295 TFLOP/s
+  - unroll 4: 7.89914 ms, 17.3992 TFLOP/s
+- NCU status: target connection succeeded through MPS, but collection was rejected with `ERR_NVGPUCTRPERM`; no counter-based claim is made.
+- Historical qualification: kernel 19's older 32-byte frame included other code/layout differences. This isolated experiment proves the current code's `8 -> 0` transition, not that the pragma alone explains the whole historical `32 -> 0` transition.
+- Conclusion: **verified**. Unroll 2 removes a real two-value register spill by exposing the complete ping-pong period and changing address live ranges. Unroll 4 also removes it and is slightly faster in this isolated configuration; changing the production best kernel requires a separate multi-shape experiment.
+- Full report and raw PTX/SASS: `new_opt/outer_bk_unroll_investigation/`.
+
