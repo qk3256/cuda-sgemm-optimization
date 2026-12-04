@@ -1,0 +1,19 @@
+case,samples,phase,p10,median,p90
+Warm home SM; local reader,6912,first_cycles_per_load,196.359,211.383,223.92
+Warm home SM; local reader,6912,second_cycles_per_load,195.359,210.461,222.797
+Warm home SM; local reader,6912,repeat_cycles_per_load,195.246,210.322,222.664
+Warm home SM; remote reader,6912,first_cycles_per_load,347.672,363.352,377.014
+Warm home SM; remote reader,6912,second_cycles_per_load,308.189,359.242,373.391
+Warm home SM; remote reader,6912,repeat_cycles_per_load,321.249,348.076,368.211
+Warm remote SM; home reader,6912,first_cycles_per_load,196.469,211.477,224.031
+Warm remote SM; home reader,6912,second_cycles_per_load,195.33,210.445,222.766
+Warm remote SM; home reader,6912,repeat_cycles_per_load,195.211,210.303,222.668
+Warm remote SM; remote reader,6912,first_cycles_per_load,347.734,364.672,519.077
+Warm remote SM; remote reader,6912,second_cycles_per_load,346.453,363.469,505.763
+Warm remote SM; remote reader,6912,repeat_cycles_per_load,349.613,377.754,425.801
+Cold; home reader,1728,first_cycles_per_load,474.641,490.195,504.927
+Cold; home reader,1728,second_cycles_per_load,195.344,210.406,222.719
+Cold; home reader,1728,repeat_cycles_per_load,195.242,210.346,222.657
+Cold; remote reader,1728,first_cycles_per_load,621.591,639.688,654.094
+Cold; remote reader,1728,second_cycles_per_load,346.855,364.875,529.134
+Cold; remote reader,1728,repeat_cycles_per_load,349.605,376.965,427.591
