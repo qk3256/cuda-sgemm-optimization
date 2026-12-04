@@ -1,0 +1,9 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN15persistent_gemm28sgemmCutlassRegisterPipelineILi128ELi64ELi8ELi8ELi8ELb1ELi8ELi4ELi0ELi0EEEviiiPKfS2_PfPKiS5_Pjiib' for 'sm_80'
+ptxas info    : Function properties for _ZN15persistent_gemm28sgemmCutlassRegisterPipelineILi128ELi64ELi8ELi8ELi8ELb1ELi8ELi4ELi0ELi0EEEviiiPKfS2_PfPKiS5_Pjiib
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, 12304 bytes smem, 425 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN25cutlass_register_pipeline28sgemmCutlassRegisterPipelineILi128ELi64ELi8ELi8ELi8ELb1ELi8ELi4ELi0ELi0EEEviiiPKfS2_Pf' for 'sm_80'
+ptxas info    : Function properties for _ZN25cutlass_register_pipeline28sgemmCutlassRegisterPipelineILi128ELi64ELi8ELi8ELi8ELb1ELi8ELi4ELi0ELi0EEEviiiPKfS2_Pf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, 12288 bytes smem, 392 bytes cmem[0]

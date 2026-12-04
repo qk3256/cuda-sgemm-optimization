@@ -1,4 +1,5 @@
 /probe
 /bandwidth
 /gemm
+/generated/
 __pycache__/

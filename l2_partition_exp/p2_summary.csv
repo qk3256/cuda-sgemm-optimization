@@ -1,0 +1,15 @@
+size,mode,median_ms,min_run_median_ms,max_run_median_ms,delta_vs_original_pct,delta_vs_persistent_dual_pct
+3072,original,3.33824,3.33824,3.33824,0.0,-4.3568
+3072,persistent_global,3.49184,3.49184,3.49184,4.6012,0.044
+3072,persistent_dual_mixed,3.490304,3.489792,3.490816,4.5552,0.0
+3072,persistent_partition_m,3.490816,3.490816,3.490816,4.5706,0.0147
+3072,persistent_partition_n,3.489792,3.489792,3.489792,4.5399,-0.0147
+3072,persistent_partition_m_flip,3.49056,3.490304,3.490816,4.5629,0.0073
+3072,persistent_partition_n_flip,3.49184,3.49184,3.49184,4.6012,0.044
+4096,original,7.66592,7.665664,7.666176,0.0,-8.068
+4096,persistent_global,7.912448,7.9104,7.914496,3.2159,-5.1116
+4096,persistent_dual_mixed,8.338688,8.33792,8.339456,8.7761,0.0
+4096,persistent_partition_m,8.333312,8.331264,8.33536,8.706,-0.0645
+4096,persistent_partition_n,8.332288,8.332288,8.332288,8.6926,-0.0767
+4096,persistent_partition_m_flip,8.333312,8.333312,8.333312,8.706,-0.0645
+4096,persistent_partition_n_flip,8.315904,8.315904,8.315904,8.4789,-0.2732

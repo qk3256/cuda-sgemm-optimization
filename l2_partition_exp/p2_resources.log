@@ -1,0 +1,28 @@
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = /home/why/workspace/lab/cuda-sgemm/SGEMM_NEW_OPT_20261001/l2_partition_exp/gemm_bench.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_80
+code version = [1,7]
+host = linux
+compile_size = 64bit
+identifier = /home/why/workspace/lab/cuda-sgemm/SGEMM_NEW_OPT_20261001/l2_partition_exp/gemm_bench.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _ZN15persistent_gemm28sgemmCutlassRegisterPipelineILi128ELi64ELi8ELi8ELi8ELb1ELi8ELi4ELi0ELi0EEEviiiPKfS2_PfPKiS5_Pjiib:
+  REG:128 STACK:0 SHARED:12304 LOCAL:0 CONSTANT[0]:425 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _ZN25cutlass_register_pipeline28sgemmCutlassRegisterPipelineILi128ELi64ELi8ELi8ELi8ELb1ELi8ELi4ELi0ELi0EEEviiiPKfS2_Pf:
+  REG:128 STACK:0 SHARED:12288 LOCAL:0 CONSTANT[0]:392 TEXTURE:0 SURFACE:0 SAMPLER:0

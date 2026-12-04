@@ -1,0 +1,8 @@
+NVIDIA A100-SXM4-40GB M=N=K=4096, tasks=2048, split=896/1152, persistent CTAs=432
+original max_abs=0 rel_l2=0
+persistent_global max_abs=0 rel_l2=0
+persistent_dual_mixed max_abs=0 rel_l2=0
+persistent_partition_m max_abs=0 rel_l2=0
+persistent_partition_n max_abs=0 rel_l2=0
+persistent_partition_m_flip max_abs=0 rel_l2=0
+persistent_partition_n_flip max_abs=0 rel_l2=0
