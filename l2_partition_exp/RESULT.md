@@ -37,3 +37,36 @@ python analyze_p0.py
 ```
 
 参考：[DGNA](https://arxiv.org/abs/2607.19922) · [NVIDIA locality domains](https://developer.nvidia.com/blog/accelerating-data-processing-with-nvidia-multi-instance-gpu-and-numa-node-localization/)。
+
+## P1 · 地址归属匹配后，重复读取有稳定收益
+
+比较使用同一 GPU kernel、同一活动 SM 数（每组 48，合计 96）、同一块实际数据、相同访存指令和 24 次完整扫描。每次以独立 192 MiB 缓冲区驱逐候选数据，四种策略乱序计时。每种 working set 跑两个独立进程，每个进程 9 轮。各条件每次用 `%smid` 验证实际工作的 96 个 CTA，检查整块数据的校验和一致。
+
+1. **混合**：每组在全缓冲区读一半的数据，按两个 8 KiB 块交替分配。
+2. **连续半区**：每组读一个连续半区。
+3. **地址归属匹配**：在被测分配上，用来自两组的 reference SM 测两个各自独立的 4 KiB 依赖链，然后把同一批 8 KiB 块交给推断的本地组。
+4. **反向对照**：交换第 3 项的两份任务列表。
+
+两条依赖链对每个 8 KiB 块的归属一致。混合、连续半区两组实际匹配率都是 **50%**；校准后的匹配组与交换组分别为 **100%** 和 **0%**。一条 cache line 的先导计时没有区分度，仅存作 `p1_single_line_seed*.csv` 排错记录。
+
+| 工作集 | 混合 | 连续半区 | 地址归属匹配 | 反向 |
+|---:|---:|---:|---:|---:|
+| 16 MiB | 1.947 | 1.976 | **2.497** | 1.456 |
+| 24 MiB | 2.010 | 2.006 | **2.587** | 1.309 |
+| 32 MiB | 1.769 | 1.767 | **2.587** | 1.263 |
+| 40 MiB | 1.429 | 1.426 | **1.966** | 1.177 |
+| 48 MiB | 1.110 | 1.106 | **1.173** | 1.064 |
+| 64 MiB | 1.103 | 1.103 | **1.164** | 1.059 |
+
+单位为有效 payload TB/s，取两轮中位数的中点。32 MiB 的两次独立测试都约 **1.46×**，64 MiB 则约 **1.05–1.06×**。局部性有明确的带宽收益，跨过缓存区间后收窄。P1 只证明了重复读取的收益；缓存容量增量和 DRAM 流量需要计数器支持。
+
+![工作集扫描](p1_bandwidth.png)
+
+`ncu --query-metrics --chip ga100` 列出了 L2 读命中、DRAM 读字节，以及 `lts__t_sectors_srcunit_ltcfabric_aperture_device_op_read` 等 fabric 指标。普通用户的一次实采返回 `ERR_NVGPUCTRPERM`，因此本阶段发布计时与地址归属数据，计数器仍待采集。保留 `profile_p1.sh` 供有权限时直接复跑。
+
+```bash
+nvcc -O3 -std=c++17 -arch=sm_80 -lineinfo bandwidth.cu -o bandwidth
+L2_NO_MPS=1 bash on_idle_a100.sh "$A100_UUID" ./bandwidth p0_sm_map.csv 12 9 > p1_seed12.csv
+L2_NO_MPS=1 bash on_idle_a100.sh "$A100_UUID" ./bandwidth p0_sm_map.csv 718 9 > p1_seed718.csv
+python analyze_p1.py
+```
